@@ -1,6 +1,11 @@
-# What is Queenbee Python DSL
+# What is Pollination DSL
 
-Queenbee Python DSL is a Python package to allow you develop Queenbee Plugins and Recipes using Python syntax.
+Pollination Python DSL is a Python package to allow you develop Pollination Plugins and Recipes using Python syntax.
+
+# What is Pollination
+
+Pollination is a collaborative platform for environmental building simulation. It leverages the use of re-usable workflows by creating
+functions and recipes. These functions and recipes are written in Queenbee workflow language.
 
 # What is Queenbee
 
@@ -16,10 +21,11 @@ be able to write a recipe. Even though all the objects have been
 it can still be very hard to develop a Queenbee Recipe in YAML format.
 
 The Python DSL simplifies the syntax and uses a Python Object Oriented Programming (OOP)
-features and Python packaging tools to simplify the process of developing Queenbee recipes.
+features and Python packaging tools to simplify the process of developing Queenbee recipes
+for Pollination.
 
-Queenbee-dsl also provides functionalities to write Queenbee YAML Recipes which can be
-translated to [Luigi](https://github.com/spotify/luigi) pipelines of
+Pollination-dsl also provides functionalities to write Queenbee YAML Recipes which can be
+translated to [Luigi](https://github.com/spotify/luigi) pipelines or
 [Argo](https://argoproj.github.io/) workflows for execution on a Desktop or execution on
 Cloud.
 
@@ -40,7 +46,7 @@ and folders that can be passed to other functions.
 
 ```python
 from dataclasses import dataclass
-from queenbee_dsl.function import Function, command, Inputs, Outputs
+from pollination_dsl.function import Function, command, Inputs, Outputs
 
 @dataclass
 class SayHi(Function):
@@ -68,10 +74,10 @@ them like software packages (e.g. `numpy`). A package is a collection of several
 that provide additional functionalities. Similarly a Queenbee Plugin is a collection of
 Queenbee Functions that do the same.
 
-For a real world example see [honeybee radiance](https://github.com/pollination/honeybee-radiance-pollination)
+For a real world example see [honeybee radiance](https://github.com/pollination/honeybee-radiance)
 plugin. It looks like a standard Python package with a number of extra lines in
-[setup.py](https://github.com/pollination/honeybee-radiance-pollination/blob/0b5590f691427f256beb77b37bd43f545106eaf1/setup.py#L3-L14)
-and [\_\_init__.py](https://github.com/pollination/honeybee-radiance-pollination/blob/0b5590f691427f256beb77b37bd43f545106eaf1/honeybee_radiance_pollination/__init__.py#L4-L29).
+[setup.py](https://github.com/pollination/honeybee-radiance/blob/master/setup.py)
+and [\_\_init__.py](https://github.com/pollination/honeybee-radiance/blob/master/honeybee_radiance/__init__.py).
 
 
 ## Recipe
@@ -83,8 +89,8 @@ explicitly declare that a task can only be executed after another task.
 
 ```python
 from dataclasses import dataclass
-from queenbee_dsl.dag import Inputs, DAG, task, Outputs
-from queenbee_hello_world import SayHi, SayBye  # SayHi is the Function that we wrote above
+from pollination_dsl.dag import Inputs, DAG, task, Outputs
+from pollination_hello_world import SayHi, SayBye  # SayHi is the Function that we wrote above
 
 @dataclass
 class Greeting(DAG):
@@ -115,6 +121,5 @@ class Greeting(DAG):
 
 ```
 
-See `daylight-factor` recipe for a real world sample file with two `DAG` and nested
-for `loops`.
+See [daylight-factor](https://github.com/pollination/daylight-factor) recipe for a real world sample file with two `DAG`s and nested for `loops`.
 
