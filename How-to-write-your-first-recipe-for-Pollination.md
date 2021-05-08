@@ -184,9 +184,6 @@ Similar to a Plugin you can clarify most of the package information in `setup.py
 ```python
 from .entry import DaylightFactorEntryPoint
 
-
-
-
 __pollination__ = {
     'entry_point': DaylightFactorEntryPoint
 }
@@ -194,6 +191,24 @@ __pollination__ = {
 
 [There are already several recipes available on GitHub](https://github.com/topics/pollination-recipe) that you can use as a reference. To get started see the [annual energy use](https://github.com/pollination/annual-energy-use/blob/master/pollination/annual_energy_use/entry.py) recipe. It is created from three tasks which run after one another. For a simple example with for loop and parallelization see the [daylight factor](https://github.com/pollination/daylight-factor/tree/master/pollination/daylight_factor) recipe.
 
+You will notice that we use decorators to decorate each task. Here is a simple task [borrowed from](https://github.com/pollination/daylight-factor/blob/9a47ba9ceb3e40f2bf135680c786ebbf19bc5420/pollination/daylight_factor/entry.py#L75-L88) the daylight factor recipe.
+
+```python
+    @task(
+        template=CreateOctreeWithSky, needs=[generate_sky, create_rad_folder]
+    )
+    def create_octree(
+        self, model=create_rad_folder._outputs.model_folder,
+        sky=generate_sky._outputs.sky
+    ):
+        """Create octree from radiance folder and sky."""
+        return [
+            {
+                'from': CreateOctreeWithSky()._outputs.scene_file,
+                'to': 'resources/scene.oct'
+            }
+        ]
+```
 
 # Testing
 
@@ -202,7 +217,7 @@ For testing `Functions` you can use the `_try` method. It takes a dictionary of 
 ```python
 
 create_octree = CreateOctree()
-create_octree._try({sky_file: ‘cie_sky.rad’, rad_file: ‘model.rad’}, folder=’.’)
+create_octree._try({sky_file: 'cie_sky.rad', rad_file: 'model.rad'}, folder='.')
 ```
  
 In order to test a recipe locally during the development you can use `pollination dsl run` command. This command depends on the `queenbee-luigi` library which is not publicly available. We are currently adding an endpoint to Pollination to remove this dependency. Meanwhile please [let us know](https://discourse.pollination.cloud/) if you need to test your recipes and we will help you with the process.
