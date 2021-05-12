@@ -47,7 +47,7 @@ Before we get to a step by step tutorial we need to understand a few concepts in
 
 ## 1. Prepare list of commands
 
-The first step is to prepare the list of commands that you want to execute from the command line. The output of each command should be stored in a file that will be 
+The first step is to prepare the list of commands that you want to execute from the command line. The output of each command should be stored in a file or folder which will be passed to the next command as an input.
 
 For this example if we want to run a point in time illuminance study for a Radiance model under a sunny sky with two grids of sensors the commands will be:
 
