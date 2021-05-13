@@ -229,4 +229,4 @@ To deploy your plugins and  recipes to Pollination you can use `pollination dsl 
 
 ```pollination dsl push pollination-daylight-factor -e https://api.pollination.cloud -src https://api.pollination.cloud/registries --push-dependencies```
 
-`--pus-dependencies` flag ensures that the dependencies for the recipe will also be pushed to Pollination if they are not already pushed to the platform.
+`--push-dependencies` flag ensures that the dependencies for the recipe will also be pushed to Pollination if they are not already pushed to the platform.
