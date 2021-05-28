@@ -220,7 +220,9 @@ create_octree = CreateOctree()
 create_octree._try({sky_file: 'cie_sky.rad', rad_file: 'model.rad'}, folder='.')
 ```
  
-In order to test a recipe locally during the development you can use `pollination dsl run` command. This command depends on the `queenbee-luigi` library which is not publicly available. We are currently adding an endpoint to Pollination to remove this dependency. Meanwhile please [let us know](https://discourse.pollination.cloud/) if you need to test your recipes and we will help you with the process.
+In order to test a recipe locally during the development you can use `pollination dsl run` command.
+
+This command needs you to set the `QB_POLLINATION_TOKEN` to a valid token which you can create from your Pollination profile page.
 
 
 # Deployment
